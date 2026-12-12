@@ -14,7 +14,7 @@ public:
     std::unique_ptr<bgf::Board<char>> clone() const override;
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
     bool is_valid_cell(int x, int y) const;
-    bool has_line(int x, int y, int d, int len, char s) const;
+    int longest_line(int d, char s) const;
 
 };
 // =================UI==================

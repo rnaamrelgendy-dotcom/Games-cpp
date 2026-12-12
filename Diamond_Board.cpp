@@ -29,39 +29,45 @@ bool Diamond_Board::game_is_over(const Player<char>& player) const {
     return is_win(player) || is_draw(player);
 }
 
+// directions={row,col,diagonal,inverse diagonal}
+
 static const int dx[4] = {0, 1, 1, 1};
 static const int dy[4] = {1, 0, 1, -1};
 
-bool Diamond_Board::has_line(int x, int y, int d, int len, char s) const {
-    for (int k = 0; k < len; ++k) {
-        int nx = x + k * dx[d];
-        int ny = y + k * dy[d];
-        if (!is_valid_cell(nx, ny) || board[nx][ny] != s)
-            return false;
+int Diamond_Board::longest_line(int d, char s) const {
+    int best=0;
+    for (int x=0; x<7; x++) {
+        for (int y=0; y<7; y++) {
+            int count=0; int nx=x; int ny=y;
+            while (is_valid_cell(nx,ny) && board[nx][ny]==s) {
+                count++; // count no of cells respectively in direction d
+                nx+=dx[d];
+                ny+=dy[d];
+            }
+            best=std::max(best, count);
+        }
     }
-    return true;
+    return best;
 }
 
 bool Diamond_Board::is_win(const bgf::Player<char>& player) const {
-    char s = player.get_symbol();
-    bool has3[4] = { false, false, false, false };
-    bool has4[4] = { false, false, false, false };
+    char symbol = player.get_symbol();
+    int line[4]; // preserve longest row,col,diagonal..
 
-    for (int x = 0; x < 7; ++x)
-        for (int y = 0; y < 7; ++y)
-            for (int d = 0; d < 4; ++d) {
-                if (has_line(x, y, d, 3, s)) has3[d] = true;
-                if (has_line(x, y, d, 4, s)) has4[d] = true;
-            }
+    for (int d=0; d<4; d++) {
+        line[d]=longest_line(d,symbol);
+    }
+    // x-> 3   y->4
 
-    for (int d1 = 0; d1 < 4; ++d1)
-        for (int d2 = 0; d2 < 4; ++d2)
-            if (d1 != d2 && has3[d1] && has4[d2])
+    for (int x=0; x<4; x++) {
+        for (int y=0; y<4; y++) {
+            if ( x!=y && line[x] >=3 && line[y] >=4) {
                 return true;
-
+            }
+        }
+    }
     return false;
 }
-
 
 bool Diamond_Board::is_draw(const Player<char>& player) const {
     return  n_moves==25&&!is_win(player);
