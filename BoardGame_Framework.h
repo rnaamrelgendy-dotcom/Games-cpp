@@ -1,5 +1,5 @@
 #pragma once
-
+ 
 #include <array>
 #include <iomanip>
 #include <iostream>
@@ -12,6 +12,7 @@
 #include <vector>
 
 namespace bgf {
+
     template <typename T> class Board;
     template <typename T> class Player;
 
@@ -329,7 +330,7 @@ namespace bgf {
                     return (active.get_type() == PlayerType::HUMAN)
                         ? ui->get_human_move(active)
                         : active.choose_move();
-                };
+                    };
 
                 std::optional<Move<T>> move = fetch_move();
                 while (!move || !submit_move(*move)) {
@@ -343,5 +344,5 @@ namespace bgf {
             ui->display_message(status_message);
         }
     };
-}
 
+} // namespace bgf
