@@ -3,6 +3,7 @@
 #include "Numerical_tictactoe.h"
 #include "5x5_tictactoe.h"
 #include "Word_tictactoe.h"
+#include "Obstacals.h"
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -17,6 +18,16 @@ void Word_tictactoe() {
     game.run();
 }
 
+void play_obstacle() {
+    std::srand(static_cast<unsigned>(std::time(nullptr)));
+
+    auto board = std::make_shared<Obstacals>();
+    auto ui = std::make_shared<Obstacals_UI>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 void play_ultimate() {
     auto ui = make_shared<Ultimate_UI>();
     auto board = make_shared<Ultimate_Tic_Tac_Toe>();
@@ -55,6 +66,7 @@ int main() {
              << "2. Numerical Tic-Tac-Toe (3x3)\n"
              << "3. 5x5 Tic-Tac-Toe\n"
              << "4. Word Tic-Tac-Toe\n"
+             << "5. Obstacals Tic-Tac-Toe\n"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -85,6 +97,10 @@ int main() {
 
             case 4:
                 Word_tictactoe();
+                break;
+
+            case 5:
+                play_obstacle();
                 break;
             default:
                 cout << "Invalid choice. Try again.\n";
