@@ -25,6 +25,7 @@ bool Obstacals::update_board(const Move<char> &move)
     
 
     if (n_moves % 2 == 0) {
+        for (int k = 0; k < 2; k++) {
             int ox, oy;
             do {
                 ox = rand() % 6;
@@ -33,7 +34,7 @@ bool Obstacals::update_board(const Move<char> &move)
 
             board[ox][oy] = '#';
             obstacals.push_back({ox, oy});
-
+        }
     }
     return true;
 }
