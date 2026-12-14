@@ -12,7 +12,7 @@ private:
     int player1_score = 0;
     int player2_score = 0;
 
-    int count_new_sus(int x, int y) const;
+    int count_points(int x, int y) const;
 
 public:
     SUSBoard();

@@ -1,9 +1,10 @@
-
 #include "FourInARow.h"
 #include <iostream>
 #include <iomanip>
 #include <limits>
 #include <algorithm>
+
+using namespace std;
 
 FourInARowBoard::FourInARowBoard()
     : bgf::Board<char>(6, 7, BLANK) {
@@ -112,15 +113,15 @@ bool FourInARowBoard::is_draw(
            winning_symbol == BLANK;
 }
 
-std::unique_ptr<bgf::Board<char>> FourInARowBoard::clone() const {
-    return std::make_unique<FourInARowBoard>(*this);
+unique_ptr<bgf::Board<char>> FourInARowBoard::clone() const {
+    return make_unique<FourInARowBoard>(*this);
 }
 
-std::vector<bgf::Move<char>> FourInARowBoard::get_valid_moves(
+vector<bgf::Move<char>> FourInARowBoard::get_valid_moves(
     char symbol
 ) const {
 
-    std::vector<bgf::Move<char>> moves;
+    vector<bgf::Move<char>> moves;
 
     if ((symbol != 'X' && symbol != 'O') ||
         winning_symbol != BLANK) {
@@ -213,7 +214,7 @@ int FourInARowBoard::evaluate(char ai_symbol) const {
 }
 
 FourInARowAI::FourInARowAI(
-    std::string name,
+    string name,
     char symbol
 ) : bgf::Player<char>(name, symbol, bgf::PlayerType::AI) {
 }
@@ -222,6 +223,7 @@ char FourInARowAI::opponent_symbol() const {
     return (symbol == 'X') ? 'O' : 'X';
 }
 
+// Minimax searches possible moves up to the selected depth.
 int FourInARowAI::minimax(
     FourInARowBoard& sim_board,
     int depth,
@@ -230,8 +232,9 @@ int FourInARowAI::minimax(
     bool is_maximizing
 ) const {
 
+    // Stop when the depth ends, someone wins, or the board is full.
     if (depth == 0 ||
-        sim_board.get_winning_symbol() != '.' ||
+        sim_board.get_winning_symbol() != BLANK ||
         sim_board.get_n_moves() == 42) {
         return sim_board.evaluate(symbol);
     }
@@ -239,13 +242,20 @@ int FourInARowAI::minimax(
     char current_symbol =
         is_maximizing ? symbol : opponent_symbol();
 
-    std::vector<bgf::Move<char>> moves =
+    vector<bgf::Move<char>> moves =
         sim_board.get_valid_moves(current_symbol);
 
+    if (moves.empty())
+        return sim_board.evaluate(symbol);
+
     if (is_maximizing) {
-        int best_score = std::numeric_limits<int>::min();
+
+        // The AI tries to get the highest score.
+        int best_score = numeric_limits<int>::min();
 
         for (const auto& move : moves) {
+
+            // Try the move on a copied board.
             auto copied_board = sim_board.clone();
 
             auto* next_board =
@@ -262,9 +272,12 @@ int FourInARowAI::minimax(
                 false
             );
 
-            best_score = std::max(best_score, score);
-            alpha = std::max(alpha, best_score);
+            best_score = max(best_score, score);
 
+            // Update alpha with the best score found.
+            alpha = max(alpha, best_score);
+
+            // Skip branches that cannot give a better result.
             if (beta <= alpha)
                 break;
         }
@@ -272,9 +285,11 @@ int FourInARowAI::minimax(
         return best_score;
     }
 
-    int best_score = std::numeric_limits<int>::max();
+    // The opponent tries to get the lowest score for the AI.
+    int best_score = numeric_limits<int>::max();
 
     for (const auto& move : moves) {
+
         auto copied_board = sim_board.clone();
 
         auto* next_board =
@@ -291,8 +306,10 @@ int FourInARowAI::minimax(
             true
         );
 
-        best_score = std::min(best_score, score);
-        beta = std::min(beta, best_score);
+        best_score = min(best_score, score);
+
+        // Update beta with the lowest score found.
+        beta = min(beta, best_score);
 
         if (beta <= alpha)
             break;
@@ -301,30 +318,32 @@ int FourInARowAI::minimax(
     return best_score;
 }
 
-std::optional<bgf::Move<char>> FourInARowAI::choose_move() {
+optional<bgf::Move<char>> FourInARowAI::choose_move() {
 
     const bgf::Board<char>* current_board = get_board_ptr();
 
     if (!current_board)
-        return std::nullopt;
+        return nullopt;
 
     const auto* game_board =
         dynamic_cast<const FourInARowBoard*>(current_board);
 
     if (!game_board)
-        return std::nullopt;
+        return nullopt;
 
-    std::vector<bgf::Move<char>> moves =
+    vector<bgf::Move<char>> moves =
         game_board->get_valid_moves(symbol);
 
     if (moves.empty())
-        return std::nullopt;
+        return nullopt;
 
-    int best_score = std::numeric_limits<int>::min();
+    int best_score = numeric_limits<int>::min();
 
-    std::optional<bgf::Move<char>> best_move;
+    optional<bgf::Move<char>> best_move;
 
+    // Try every available column.
     for (const auto& move : moves) {
+
         auto copied_board = game_board->clone();
 
         auto* next_board =
@@ -333,11 +352,12 @@ std::optional<bgf::Move<char>> FourInARowAI::choose_move() {
         if (!next_board || !next_board->update_board(move))
             continue;
 
+        // Search five moves ahead after the AI's first move.
         int score = minimax(
             *next_board,
             5,
-            std::numeric_limits<int>::min(),
-            std::numeric_limits<int>::max(),
+            numeric_limits<int>::min(),
+            numeric_limits<int>::max(),
             false
         );
 
@@ -355,7 +375,7 @@ FourInARowUI::FourInARowUI()
 }
 
 void FourInARowUI::display_board_matrix(
-    const std::vector<std::vector<char>>& matrix
+    const vector<vector<char>>& matrix
 ) const {
 
     if (matrix.empty() || matrix[0].empty())
@@ -364,71 +384,71 @@ void FourInARowUI::display_board_matrix(
     int rows = static_cast<int>(matrix.size());
     int cols = static_cast<int>(matrix[0].size());
 
-    std::cout << "\n    ";
+    cout << "\n    ";
 
     for (int j = 0; j < cols; ++j)
-        std::cout << std::setw(cell_width + 2) << j;
+        cout << setw(cell_width + 2) << j;
 
-    std::cout << "\n   "
-              << std::string((cell_width + 2) * cols, '-')
-              << "\n";
+    cout << "\n   "
+         << string((cell_width + 2) * cols, '-')
+         << "\n";
 
     for (int i = 0; i < rows; ++i) {
-        std::cout << std::setw(2) << i << " |";
+        cout << setw(2) << i << " |";
 
         for (int j = 0; j < cols; ++j)
-            std::cout << std::setw(cell_width) << matrix[i][j] << " |";
+            cout << setw(cell_width) << matrix[i][j] << " |";
 
-        std::cout << "\n   "
-                  << std::string((cell_width + 2) * cols, '-')
-                  << "\n";
+        cout << "\n   "
+             << string((cell_width + 2) * cols, '-')
+             << "\n";
     }
 
-    std::cout << std::endl;
+    cout << endl;
 }
 
-std::array<std::shared_ptr<bgf::Player<char>>, 2>
+array<shared_ptr<bgf::Player<char>>, 2>
 FourInARowUI::setup_players() {
 
-    std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
+    array<shared_ptr<bgf::Player<char>>, 2> players;
 
     for (int i = 0; i < 2; ++i) {
-        std::string label = (i == 0) ? "Player 1" : "Player 2";
+        string label = (i == 0) ? "Player 1" : "Player 2";
 
-        std::string name;
+        string name;
         int choice;
 
-        std::cout << "Enter " << label << " name: ";
-        std::getline(std::cin >> std::ws, name);
+        cout << "Enter " << label << " name: ";
+        getline(cin >> ws, name);
 
-        std::cout << "Choose " << label << " type:\n"
-                  << "1. Human\n"
-                  << "2. Random Computer\n"
-                  << "3. Smart AI\n> ";
+        cout << "Choose " << label << " type:\n"
+             << "1. Human\n"
+             << "2. Random Computer\n"
+             << "3. Smart AI\n> ";
 
-        while (!(std::cin >> choice) || choice < 1 || choice > 3) {
-            std::cin.clear();
-            std::cin.ignore(
-                std::numeric_limits<std::streamsize>::max(), '\n'
+        while (!(cin >> choice) || choice < 1 || choice > 3) {
+            cin.clear();
+            cin.ignore(
+                numeric_limits<streamsize>::max(), '\n'
             );
 
-            std::cout << "Invalid choice. Enter 1, 2, or 3: ";
+            cout << "Invalid choice. Enter 1, 2, or 3: ";
         }
 
         char symbol = (i == 0) ? 'X' : 'O';
 
         if (choice == 1) {
-            players[i] = std::make_shared<bgf::Player<char>>(
+            players[i] = make_shared<bgf::Player<char>>(
                 name, symbol, bgf::PlayerType::HUMAN
             );
         }
         else if (choice == 2) {
-            players[i] = std::make_shared<bgf::RandomPlayer<char>>(
+            players[i] = make_shared<bgf::RandomPlayer<char>>(
                 name, symbol
             );
         }
         else {
-            players[i] = std::make_shared<FourInARowAI>(
+            players[i] = make_shared<FourInARowAI>(
                 name, symbol
             );
         }
@@ -437,23 +457,23 @@ FourInARowUI::setup_players() {
     return players;
 }
 
-std::optional<bgf::Move<char>> FourInARowUI::get_human_move(
+optional<bgf::Move<char>> FourInARowUI::get_human_move(
     const bgf::Player<char>& player
 ) {
 
     int column;
 
-    std::cout << player.get_name() << " ("
-              << player.get_symbol()
-              << ") choose a column (0-6): ";
+    cout << player.get_name() << " ("
+         << player.get_symbol()
+         << ") choose a column (0-6): ";
 
-    if (!(std::cin >> column)) {
-        std::cin.clear();
-        std::cin.ignore(
-            std::numeric_limits<std::streamsize>::max(), '\n'
+    if (!(cin >> column)) {
+        cin.clear();
+        cin.ignore(
+            numeric_limits<streamsize>::max(), '\n'
         );
 
-        return std::nullopt;
+        return nullopt;
     }
 
     return bgf::Move<char>(0, column, player.get_symbol());
