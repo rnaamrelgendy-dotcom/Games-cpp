@@ -81,7 +81,7 @@ void play_diamond() {
     game.run();
 }
 
-// TODO: class names below are guesses, replace them with your teammates' names
+
 void play_four_in_a_row() {
     auto board = make_shared<FourInARow_Board>();
     auto ui = make_shared<FourInARow_ConsoleUI>();
