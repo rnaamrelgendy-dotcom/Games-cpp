@@ -109,7 +109,7 @@ bool Diamond_Board::undo_move(const bgf::Move<char> &move) {
     int x=move.get_x();
     int y=move.get_y();
 
-    if (!is_valid_cell(x,y)&&board[x][y]==char{}) return false;
+    if (!is_valid_cell(x,y)||board[x][y]==' ') return false;
 
     board[x][y]=' ';
     n_moves--;

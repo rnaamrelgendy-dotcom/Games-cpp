@@ -94,7 +94,7 @@ bool Misere_Board::undo_move(const bgf::Move<char>& move) {
     int x = move.get_x();
     int y = move.get_y();
 
-    if (!in_bounds(x, y) || board[x][y] == ' ' ){
+    if (!in_bounds(x, y) || board[x][y] ==' '){
         return false;
     }
 
