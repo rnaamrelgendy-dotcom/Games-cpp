@@ -1,0 +1,26 @@
+# ninja log v7
+20	517	8179426498800322	CMakeFiles/untitled7.dir/main.cpp.obj.ddi	670f9eba9b402b97
+518	547	8179426503784216	CMakeFiles/untitled7.dir/CXX.dd	a7fd70b1e907e94a
+518	547	8179426503784216	CMakeFiles/untitled7.dir/CXXModules.json	a7fd70b1e907e94a
+518	547	8179426503784216	CMakeFiles/untitled7.dir/main.cpp.obj.modmap	a7fd70b1e907e94a
+37	3145	8191583482331456	CMakeFiles/untitled7.dir/main.cpp.obj	e76470da0d78381c
+1308	1648	8188022262376395	untitled7.exe	ad364c2f6053e5b5
+23	287	8191587175734948	build.ninja	21c0f329462d3087
+23	287	8191587175674209	C:/Users/menna/Desktop/untitled7/cmake-build-debug/cmake_install.cmake	21c0f329462d3087
+44	2475	8191583482401471	CMakeFiles/untitled7.dir/Ultimate_Tic_Tac_Toe.cpp.obj	4e5044dc6e8d5ce2
+17	1421	8187160986051298	CMakeFiles/untitled7.dir/XO_Game.cpp.obj	daf2bb8bd5e32d27
+56	2541	8191583482531454	CMakeFiles/untitled7.dir/Diamond_Board.cpp.obj	8492d996d74c3183
+49	2605	8191583482461470	CMakeFiles/untitled7.dir/Misere_Board.cpp.obj	d7cb09c4a6e020c7
+72	2498	8191583482691454	CMakeFiles/untitled7.dir/Numerical_tictactoe.cpp.obj	b646cd619a593fe7
+80	2543	8191583482771465	CMakeFiles/untitled7.dir/Obstacals.cpp.obj	f96c48039581dd22
+64	2588	8191583482612296	CMakeFiles/untitled7.dir/FourInARow.cpp.obj	a5147acf105b0afa
+89	2592	8191583482861456	CMakeFiles/untitled7.dir/SUS.cpp.obj	874c2214c3481b42
+111	2658	8191583483071611	CMakeFiles/untitled7.dir/5x5_tictactoe.cpp.obj	93d0f5755a898e10
+4	164	8191587175734948	build.ninja	21c0f329462d3087
+4	164	8191587175734948	C:/Users/menna/Desktop/untitled7/cmake-build-debug/cmake_install.cmake	21c0f329462d3087
+20	1431	8191587176354932	CMakeFiles/untitled7.dir/Pyramid.cpp.obj	6474caec72b47076
+25	1524	8191587176404941	CMakeFiles/untitled7.dir/Fourbyfour.cpp.obj	4145a6edba21dde3
+7	1426	8191589142995789	CMakeFiles/untitled7.dir/Word_tictactoe.cpp.obj	574d6130a8110f18
+1426	1907	8191589157187902	untitled7.exe	39f9d43a20f30a4d
+8	1092	8191592182808315	CMakeFiles/untitled7.dir/Ultimate_Tic_Tac_Toe.cpp.obj	4e5044dc6e8d5ce2
+1092	1410	8191592193646047	untitled7.exe	39f9d43a20f30a4d

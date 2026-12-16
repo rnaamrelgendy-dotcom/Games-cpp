@@ -37,39 +37,35 @@ bool Wordtictactoe_board::update_board(const Move<char>& move) {
 
 // Check whether any row, column, or diagonal forms a valid word.
 bool Wordtictactoe_board::check_file() const {
-
-    // Load dictionary words from the file and store them in a set.
+    // Load dictionary words from the file.
     static const unordered_set<string> dictionary = [] {
         unordered_set<string> s;
         ifstream dic_file("dic.txt");
         string line;
 
         while (getline(dic_file, line)) {
-
-            // Remove extra spaces and line-ending characters.
-            while (!line.empty() && (line.back() == '\r' || line.back() == ' ' || line.back() == '\t')) {
-                line.pop_back();
-            }
-
             // Convert dictionary words to uppercase.
             for (char& c : line) {
-                c = static_cast<char>(toupper(static_cast<unsigned char>(c)));
+                c = static_cast<char>(
+                    toupper(static_cast<unsigned char>(c))
+                );
             }
 
-            s.insert(line);
+            if (!line.empty()) {
+                s.insert(line);
+            }
         }
 
         return s;
     }();
 
-    // No words can be checked if the dictionary is empty.
     if (dictionary.empty()) {
         return false;
     }
 
     vector<string> words;
 
-    // Collect all horizontal and vertical words.
+    // Collect horizontal and vertical words.
     for (int i = 0; i < 3; i++) {
         string hor_word;
         string ver_word;
@@ -83,7 +79,7 @@ bool Wordtictactoe_board::check_file() const {
         words.push_back(ver_word);
     }
 
-    // Collect both diagonal words.
+    // Collect diagonal words.
     string rightDiagonal_word;
     string leftDiagonal_word;
 
@@ -95,9 +91,17 @@ bool Wordtictactoe_board::check_file() const {
     words.push_back(rightDiagonal_word);
     words.push_back(leftDiagonal_word);
 
-    // Check whether any collected word exists in the dictionary.
+    // Check whether any word exists in the dictionary.
     for (const string& word : words) {
         if (dictionary.count(word) > 0) {
+            return true;
+        }
+
+        // Check the reversed word.
+        string reversed_word = word;
+        reverse(reversed_word.begin(), reversed_word.end());
+
+        if (dictionary.count(reversed_word) > 0) {
             return true;
         }
     }
@@ -150,7 +154,6 @@ vector<Move<char>> Wordtictactoe_board::get_valid_moves(char symbol) const {
 
     for (int x = 0; x < 3; x++) {
         for (int y = 0; y < 3; y++) {
-
             // Add the cell if it is empty.
             if (board[x][y] == '.') {
                 valid_moves.push_back(Move<char>(x, y, symbol));
@@ -223,7 +226,6 @@ optional<Move<char>> Wordtictactoe_RandomPlayer::choose_move() {
 
 // Use Minimax to evaluate possible moves for the AI.
 int Wordtictactoe_AIPlayer::minimax(Board<char>& sim_board, int depth, bool is_maximizing) const {
-
     // Create a temporary player to check the game status.
     Player<char> probe("Probe", '?', PlayerType::AI);
 
@@ -249,7 +251,6 @@ int Wordtictactoe_AIPlayer::minimax(Board<char>& sim_board, int depth, bool is_m
 
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
-
                 // Skip occupied cells.
                 if (sim_board.get_cell(i, j) != '.')
                     continue;
@@ -285,7 +286,6 @@ int Wordtictactoe_AIPlayer::minimax(Board<char>& sim_board, int depth, bool is_m
 
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
-
                 // Skip occupied cells.
                 if (sim_board.get_cell(i, j) != '.')
                     continue;
@@ -335,7 +335,6 @@ optional<Move<char>> Wordtictactoe_AIPlayer::choose_move() {
     // Generate all possible positions and letters.
     for (int i = 0; i < 3; i++) {
         for (int j = 0; j < 3; j++) {
-
             if (sim_board->get_cell(i, j) != '.')
                 continue;
 
@@ -397,15 +396,13 @@ std::array<shared_ptr<Player<char>>, 2> Wordtictactoe_ConsoelUI::setup_players()
     // Get names for human players and use Computer for others.
     if (player1 == PlayerType::HUMAN) {
         name1 = prompt_player_name("Player1");
-    }
-    else {
+    } else {
         name1 = "Computer";
     }
 
     if (player2 == PlayerType::HUMAN) {
         name2 = prompt_player_name("Player2");
-    }
-    else {
+    } else {
         name2 = "Computer";
     }
 

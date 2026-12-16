@@ -21,8 +21,7 @@ bool Diamond_Board::is_valid_cell(int x,int y) const {
 bool Diamond_Board::update_board(const bgf::Move<char> &move) {
     int x=move.get_x();
     int y=move.get_y();
-    if (!is_valid_cell(x, y)) return false;
-    if (board[x][y]!=' ') return false;
+    if (!is_valid_cell(x, y) || board[x][y]!=' ') return false;
 
     board[x][y]=move.get_symbol();
     n_moves++;
@@ -160,7 +159,6 @@ int DiamondMinimaxPlayer::minimax(bgf::Board<char>& sim_board, int depth, bool i
     }
     return best_score;
     }
-
 }
 
 // Chooses the AI's move: copies the board, tries every valid move,
@@ -213,7 +211,6 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> DiamondConsoleUI::setup_player
             case bgf::PlayerType::RANDOM:
                 return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
             case bgf::PlayerType::AI:
-                display_message("Smart AI is not available for this game. Using Random player.");
                 return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
             case bgf::PlayerType::HUMAN:
             default:

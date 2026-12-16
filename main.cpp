@@ -6,9 +6,9 @@
 #include "Obstacals.h"
 #include "Misere_Board.h"
 #include "Diamond_Board.h"
-#include "Four_in_a_row.h"
+#include "FourInARow.h"
 #include "SUS.h"
-#include "4x4_tictactoe.h"
+#include "Fourbyfour.h"
 #include "Pyramid.h"
 #include <iostream>
 #include <limits>
@@ -83,8 +83,8 @@ void play_diamond() {
 
 
 void play_four_in_a_row() {
-    auto board = make_shared<FourInARow_Board>();
-    auto ui = make_shared<FourInARow_ConsoleUI>();
+    auto board = make_shared<FourInARowBoard>();
+    auto ui = make_shared<FourInARowUI>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
@@ -92,8 +92,8 @@ void play_four_in_a_row() {
 }
 
 void play_sus() {
-    auto board = make_shared<SUS_Board>();
-    auto ui = make_shared<SUS_ConsoleUI>();
+    auto board = make_shared<SUSBoard>();
+    auto ui = make_shared<SUSConsoleUI>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
@@ -101,8 +101,8 @@ void play_sus() {
 }
 
 void play_4x4() {
-    auto board = make_shared<tictactoe4x4_board>();
-    auto ui = make_shared<tictactoe4x4_ConsoleUI>();
+    auto board = make_shared<Four_By_Four_Board>();
+    auto ui = make_shared<Four_By_Four_UI>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
@@ -110,8 +110,8 @@ void play_4x4() {
 }
 
 void play_pyramid() {
-    auto board = make_shared<Pyramid_Board>();
-    auto ui = make_shared<Pyramid_ConsoleUI>();
+    auto board = make_shared<Pyramid>();
+    auto ui = make_shared<Pyramid_UI>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);

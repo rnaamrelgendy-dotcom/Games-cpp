@@ -16,9 +16,16 @@ bool tictactoe5x5_board::update_board(const Move<char> &move) {
     char symbol = move.get_symbol();
 
     // Check board boundaries, empty cell, and valid player symbol.
-    if (in_bounds(x , y) && board[x][y] == '.' && (symbol == 'X' || symbol == 'O')) {
+    if (in_bounds(x, y) && board[x][y] == '.' && (symbol == 'X' || symbol == 'O')) {
         board[x][y] = symbol;
         n_moves++;
+
+        // Calculate and display the current scores.
+        auto [xCount, oCount] = count_XO();
+
+        cout << "\nPlayer X Score: " << xCount << endl;
+        cout << "Player O Score: " << oCount << endl;
+
         return true;
     }
     return false;

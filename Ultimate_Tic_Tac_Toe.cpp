@@ -68,7 +68,7 @@ char Ultimate_Tic_Tac_Toe::check_small_board_winner(int board_idx) const {
 // if a small board is full with no winner, it marks it as 'D' (draw).
 void Ultimate_Tic_Tac_Toe::update_big_board_status() {
     for (int i = 0; i < 9; ++i) {
-        int bx = i / 3;
+        int bx = i / 3; // small to big
         int by = i % 3;
         if (big_board[bx][by] == ' ') {
             char winner = check_small_board_winner(i);
@@ -126,20 +126,20 @@ bool Ultimate_Tic_Tac_Toe::is_draw(const Player<char>& player) const {
 }
 
 // Checks if a move is legal: the cell must be inside the board and empty,
-// its small board must not be full or already won, and if the player is forced
 // to play in a specific small board, the move must be inside that board.
 bool Ultimate_Tic_Tac_Toe::is_legal(int x, int y) const {
-    if (!in_bounds(x, y) || board[x][y] != ' ') return false;
+    if (!in_bounds(x, y) || board[x][y] != ' ')
+        return false;
 
-    int small_board_idx = (x / 3) * 3 + (y / 3);
+    int bx = x / 3; //row in small board
+    int by = y / 3; // col in ....
 
-    if (is_small_board_full(small_board_idx)) return false;
-    if (check_small_board_winner(small_board_idx) != ' ') return false;
+    if (big_board[bx][by] != ' ')//big and small full
+        return false;
 
-    if (forced_x != -1 && forced_y != -1) {
-        int forced_small_board_idx = forced_x * 3 + forced_y;
-        if (small_board_idx != forced_small_board_idx) return false;
-    }
+    if (forced_x != -1 && (bx != forced_x || by != forced_y))
+        return false;
+
     return true;
 }
 

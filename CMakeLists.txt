@@ -9,4 +9,14 @@ add_executable(untitled7
         XO_Game.cpp
         Ultimate_Tic_Tac_Toe.cpp
         Misere_Board.cpp
-        Diamond_Board.cpp)
+        Diamond_Board.cpp
+        FourInARow.cpp
+        Numerical_tictactoe.cpp
+        Obstacals.cpp
+        SUS.cpp
+        Word_tictactoe.cpp
+        5x5_tictactoe.cpp
+        SUS.cpp
+        Pyramid.cpp
+        Fourbyfour.cpp
+)
