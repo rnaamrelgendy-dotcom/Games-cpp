@@ -90,10 +90,10 @@ The project is organized into separate files for each game.
 
 Developed by:
 
-- [Menna Khaled]
-- [Rana Amr]
-- [Menna Hossam]
-- [Esraa Ali]
+- Menna Khaled
+- Rana Amr
+- Menna Hossam
+- Esraa Ali
 
 ## 📚 Course Information
 
